@@ -19,11 +19,16 @@
     @if($counties)
         <p class="table-count">{{ count($counties) }} vármegye</p>
         <div class="table-wrap">
-            <table>
-                <thead><tr><th scope="col">Vármegye</th></tr></thead>
+            <table class="county-table">
+                <thead>
+                    <tr><th scope="col">Vármegye</th><th scope="col" class="table-action">Adatlap</th></tr>
+                </thead>
                 <tbody>
                     @foreach($counties as $county)
-                        <tr><td><a href="{{ route('counties.show', $county['id']) }}">{{ $county['name'] }}</a></td></tr>
+                        <tr>
+                            <td>{{ $county['name'] }}</td>
+                            <td class="table-action"><a href="{{ route('counties.show', $county['id']) }}">Megnyitás</a></td>
+                        </tr>
                     @endforeach
                 </tbody>
             </table>
